@@ -1,0 +1,4 @@
+# Pinned to the versions the self-test was run with.
+apify==4.4.0
+httpx==0.29.0
+Pillow==12.3.0

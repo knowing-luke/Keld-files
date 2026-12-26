@@ -1,0 +1,148 @@
+{
+    "actorSpecification": 1,
+    "title": "Image Converter & Resizer results",
+    "description": "One item per input URL, whether the conversion succeeded or failed.",
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "title": "Source URL",
+                "description": "The image URL from the input, as given.",
+                "example": "https://example.com/photos/beach.jpg"
+            },
+            "status": {
+                "type": "string",
+                "title": "Status",
+                "description": "\"ok\" when the image was converted and stored, \"error\" otherwise.",
+                "enum": ["ok", "error"],
+                "example": "ok"
+            },
+            "error": {
+                "type": ["string", "null"],
+                "title": "Error",
+                "description": "Why the image failed; null when status is \"ok\".",
+                "example": "HTTP 404"
+            },
+            "key": {
+                "type": ["string", "null"],
+                "title": "Key",
+                "description": "Key of the converted image in the run's default key-value store.",
+                "example": "0001-beach.webp"
+            },
+            "output_url": {
+                "type": ["string", "null"],
+                "title": "Output URL",
+                "description": "Public URL of the key-value store record that holds the converted image.",
+                "example": "https://api.apify.com/v2/key-value-stores/STORE_ID/records/0001-beach.webp"
+            },
+            "input_format": {
+                "type": ["string", "null"],
+                "title": "Input format",
+                "description": "Format detected from the file content (jpeg, mpo, png, webp, gif, bmp, tiff, avif).",
+                "example": "jpeg"
+            },
+            "output_format": {
+                "type": ["string", "null"],
+                "title": "Output format",
+                "description": "Format of the converted image (webp, jpeg, png, avif).",
+                "example": "webp"
+            },
+            "input_bytes": {
+                "type": ["integer", "null"],
+                "title": "Input bytes",
+                "description": "Size of the downloaded file in bytes.",
+                "example": 2483172
+            },
+            "output_bytes": {
+                "type": ["integer", "null"],
+                "title": "Output bytes",
+                "description": "Size of the converted file in bytes.",
+                "example": 187540
+            },
+            "saved_percent": {
+                "type": ["number", "null"],
+                "title": "Saved %",
+                "description": "Size reduction in percent: (1 - output_bytes / input_bytes) x 100. Negative when the output is larger than the input.",
+                "example": 92.45
+            },
+            "input_width": {
+                "type": ["integer", "null"],
+                "title": "Input width",
+                "description": "Width in pixels as stored in the source file, before the EXIF orientation is applied.",
+                "example": 4032
+            },
+            "input_height": {
+                "type": ["integer", "null"],
+                "title": "Input height",
+                "description": "Height in pixels as stored in the source file, before the EXIF orientation is applied.",
+                "example": 3024
+            },
+            "output_width": {
+                "type": ["integer", "null"],
+                "title": "Output width",
+                "description": "Width of the converted image in pixels.",
+                "example": 1200
+            },
+            "output_height": {
+                "type": ["integer", "null"],
+                "title": "Output height",
+                "description": "Height of the converted image in pixels.",
+                "example": 900
+            },
+            "animated_input": {
+                "type": ["boolean", "null"],
+                "title": "Animated input",
+                "description": "true when the source was an animated GIF, WebP, PNG or AVIF. Only the first frame is converted.",
+                "example": false
+            }
+        },
+        "required": ["url", "status"]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "All converted images with sizes and download links.",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "status",
+                    "error",
+                    "key",
+                    "output_url",
+                    "input_format",
+                    "output_format",
+                    "input_bytes",
+                    "output_bytes",
+                    "saved_percent",
+                    "input_width",
+                    "input_height",
+                    "output_width",
+                    "output_height",
+                    "animated_input"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Source URL", "format": "link" },
+                    "status": { "label": "Status", "format": "text" },
+                    "error": { "label": "Error", "format": "text" },
+                    "key": { "label": "Key", "format": "text" },
+                    "output_url": { "label": "Output", "format": "link" },
+                    "input_format": { "label": "Input format", "format": "text" },
+                    "output_format": { "label": "Output format", "format": "text" },
+                    "input_bytes": { "label": "Input bytes", "format": "number" },
+                    "output_bytes": { "label": "Output bytes", "format": "number" },
+                    "saved_percent": { "label": "Saved %", "format": "number" },
+                    "input_width": { "label": "Input width", "format": "number" },
+                    "input_height": { "label": "Input height", "format": "number" },
+                    "output_width": { "label": "Output width", "format": "number" },
+                    "output_height": { "label": "Output height", "format": "number" },
+                    "animated_input": { "label": "Animated input", "format": "boolean" }
+                }
+            }
+        }
+    }
+}

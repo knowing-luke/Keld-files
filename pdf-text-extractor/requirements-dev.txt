@@ -1,0 +1,4 @@
+# Test-only dependencies for selftest.py (PDF fixtures). Not installed in the Actor image.
+-r requirements.txt
+reportlab==5.0.1
+pillow==12.3.0

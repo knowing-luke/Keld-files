@@ -1,0 +1,99 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "PDF Text Extractor input",
+    "description": "Give a list of PDF URLs. The Actor downloads each file, extracts its text and saves one result per PDF. Scanned (image-only) PDFs are detected but not read: there is no OCR.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "PDF URLs",
+            "type": "array",
+            "description": "Direct links to PDF files, one per line. Only http and https URLs are accepted. Each URL produces exactly one dataset item.",
+            "editor": "stringList",
+            "placeholderValue": "https://example.com/document.pdf",
+            "prefill": [
+                "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+            ],
+            "minItems": 1,
+            "items": {
+                "type": "string",
+                "pattern": "^\\s*[hH][tT][tT][pP][sS]?://.+$"
+            }
+        },
+        "outputFormat": {
+            "title": "Output format",
+            "type": "string",
+            "description": "`text` returns the plain text of each page, line by line as PDFium reads it. `markdown` additionally marks headings (lines in a clearly larger font), joins the lines of a paragraph and turns bullet characters into list items. The Markdown is a best-effort guess from font sizes and spacing; tables are not reconstructed.",
+            "editor": "select",
+            "enum": [
+                "text",
+                "markdown"
+            ],
+            "enumTitles": [
+                "Plain text",
+                "Markdown (headings and paragraphs, best effort)"
+            ],
+            "default": "text"
+        },
+        "perPage": {
+            "title": "Also return the text of each page separately",
+            "type": "boolean",
+            "description": "When enabled, each result also has a `pages` list with one entry per extracted page: `{ \"page\": 3, \"text\": \"...\" }` (the key is `markdown` when the output format is Markdown). The full text is still included.",
+            "default": false
+        },
+        "pageRange": {
+            "title": "Page range",
+            "type": "string",
+            "description": "Pages to extract, for example `1-5,8` or `10-` (page 10 to the end). Pages are numbered from 1. Leave empty to extract all pages. The same range is applied to every PDF; a PDF that has none of the requested pages gives an error item.",
+            "editor": "textfield",
+            "pattern": "^\\s*(\\d+(\\s*-\\s*\\d*)?(\\s*,\\s*\\d+(\\s*-\\s*\\d*)?)*)?\\s*$",
+            "example": "1-5,8"
+        },
+        "includeMetadata": {
+            "title": "Include document metadata",
+            "type": "boolean",
+            "description": "Add the PDF's own metadata to each result when the file has it: title, author, subject, keywords, creator, producer, creation date and modification date.",
+            "default": true
+        },
+        "maxFileSizeMb": {
+            "sectionCaption": "Limits",
+            "sectionDescription": "Protect the run from very large files, very long documents and slow servers.",
+            "title": "Maximum file size",
+            "type": "integer",
+            "description": "PDFs larger than this are not processed and give an error item. The download is stopped as soon as the limit is passed.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 500,
+            "unit": "MB"
+        },
+        "maxPages": {
+            "title": "Maximum pages per PDF",
+            "type": "integer",
+            "description": "At most this many pages are extracted from each PDF (after the page range is applied). Longer documents are cut off and marked with `truncated: true`. Extraction of one PDF is also stopped after 5 minutes; give the run more memory (which also means more CPU) for very long documents.",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 10000,
+            "unit": "pages"
+        },
+        "timeoutSecs": {
+            "title": "Download timeout",
+            "type": "integer",
+            "description": "Time allowed for downloading one PDF, per attempt. A download that times out is retried once; temporary server errors (HTTP 408, 425, 429, 500, 502, 503, 504) and network errors are retried up to two more times.",
+            "default": 60,
+            "minimum": 1,
+            "maximum": 600,
+            "unit": "seconds"
+        },
+        "maxConcurrency": {
+            "title": "Maximum concurrency",
+            "type": "integer",
+            "description": "How many PDFs are downloaded at the same time. Lower it if the files come from one small server.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+        }
+    },
+    "required": [
+        "urls"
+    ]
+}

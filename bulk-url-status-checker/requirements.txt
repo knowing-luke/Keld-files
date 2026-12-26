@@ -1,0 +1,3 @@
+# Versions this Actor was tested with (see NOTES.md).
+apify==4.4.0
+aiohttp==3.14.5

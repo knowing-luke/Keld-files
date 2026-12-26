@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "image-text-ocr",
+    "title": "Image Text Extractor (OCR)",
+    "description": "Extracts text from images (PNG, JPEG, WebP, TIFF, BMP, GIF) given as URLs, using the Tesseract OCR engine. Returns the text, a confidence score and optional word boxes for every image.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "minMemoryMbytes": 512,
+    "defaultMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

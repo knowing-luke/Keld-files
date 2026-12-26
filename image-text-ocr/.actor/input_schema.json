@@ -1,0 +1,98 @@
+{
+    "title": "Image Text Extractor (OCR) input",
+    "description": "Give a list of image URLs. Every image is downloaded, read with Tesseract OCR and returned as one dataset item.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "imageUrls": {
+            "title": "Image URLs",
+            "type": "array",
+            "description": "Direct http(s) links to the images to read. Supported formats: PNG, JPEG, WebP, TIFF, BMP and GIF (first frame only). Each URL produces one result.",
+            "editor": "stringList",
+            "placeholderValue": "https://example.com/scan.png",
+            "prefill": ["https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"],
+            "minItems": 1,
+            "items": {
+                "type": "string"
+            }
+        },
+        "languages": {
+            "title": "Languages",
+            "type": "array",
+            "description": "Languages that appear in the images (Tesseract language codes). Pick only the ones you need: every extra language makes OCR slower and can lower accuracy.",
+            "editor": "select",
+            "default": ["eng"],
+            "items": {
+                "type": "string",
+                "enum": ["eng", "spa", "fra", "deu", "ita", "por"],
+                "enumTitles": ["English (eng)", "Spanish (spa)", "French (fra)", "German (deu)", "Italian (ita)", "Portuguese (por)"]
+            }
+        },
+        "outputDetail": {
+            "title": "Output detail",
+            "type": "string",
+            "description": "\"text\" returns the recognised text with an average confidence. \"words\" also returns every word with its confidence and its box (left, top, width, height in pixels of the original image).",
+            "editor": "select",
+            "default": "text",
+            "enum": ["text", "words"],
+            "enumTitles": ["Text only", "Text and word boxes"]
+        },
+        "autoRotate": {
+            "sectionCaption": "Image preparation",
+            "sectionDescription": "What is done to each image before it is read.",
+            "title": "Auto-rotate",
+            "type": "boolean",
+            "description": "Detect pages that lie sideways or upside down (90, 180 or 270 degrees) and turn them upright before reading. Needs a few lines of text to work and adds some processing time.",
+            "default": false
+        },
+        "grayscale": {
+            "title": "Convert to grayscale",
+            "type": "boolean",
+            "description": "Convert images to grayscale before reading. Uses less memory and is usually just as accurate.",
+            "default": true
+        },
+        "upscaleSmallImages": {
+            "title": "Upscale small images",
+            "type": "boolean",
+            "description": "Enlarge images whose longer side is under 1200 px (by up to 3x) before reading. Small text is recognised much better this way.",
+            "default": true
+        },
+        "maxImageSizeMb": {
+            "sectionCaption": "Limits and performance",
+            "title": "Max image size",
+            "type": "integer",
+            "description": "Images with a larger file size are not downloaded completely and are reported as failed.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200,
+            "unit": "MB"
+        },
+        "maxMegapixels": {
+            "title": "Max pixel count",
+            "type": "integer",
+            "description": "Images with more pixels (width x height) are refused before they are decoded. This protects the run from \"decompression bombs\": tiny files that expand into huge images.",
+            "default": 40,
+            "minimum": 1,
+            "maximum": 400,
+            "unit": "megapixels"
+        },
+        "timeoutSecs": {
+            "title": "Timeout",
+            "type": "integer",
+            "description": "Time limit for each download attempt, and separately for the OCR of each image.",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 600,
+            "unit": "seconds"
+        },
+        "maxConcurrency": {
+            "title": "Max concurrency",
+            "type": "integer",
+            "description": "How many images are downloaded and processed at the same time. The OCR step itself runs on as many images at once as the run has CPU cores.",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 32
+        }
+    },
+    "required": ["imageUrls"]
+}

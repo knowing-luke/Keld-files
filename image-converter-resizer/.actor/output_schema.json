@@ -1,0 +1,18 @@
+{
+    "$schema": "https://apify.com/schemas/v1/output.ide.json",
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of Image Converter & Resizer",
+    "description": "One dataset item per input image. Converted images are stored as files in the default key-value store.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results (one item per image)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "files": {
+            "type": "string",
+            "title": "Converted image files",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        }
+    }
+}

@@ -1,0 +1,121 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "Bulk URL Status & Broken Link Checker input",
+    "description": "Paste the URLs to check. In the default mode every URL is checked once. In \"Check links on pages\" mode each URL is opened as a page and the links found on it are checked.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "One URL per line, each starting with http:// or https://. In \"Check a list of URLs\" mode these are the URLs that get checked. In \"Check links on pages\" mode these are the pages whose links get checked.",
+            "editor": "stringList",
+            "placeholderValue": "https://example.com/page",
+            "prefill": ["https://example.com/", "https://www.iana.org/help/example-domains", "https://example.com/this-page-does-not-exist"],
+            "minItems": 1,
+            "items": {
+                "type": "string"
+            }
+        },
+        "mode": {
+            "title": "Mode",
+            "type": "string",
+            "description": "\"Check a list of URLs\" checks each URL you entered. \"Check links on pages\" downloads each URL you entered as one HTML page (it does not crawl any further), collects the links on it and checks each of them.",
+            "editor": "select",
+            "enum": ["list", "pageLinks"],
+            "enumTitles": ["Check a list of URLs", "Check links on pages"],
+            "default": "list"
+        },
+        "includeImages": {
+            "title": "Also check images",
+            "type": "boolean",
+            "description": "Only for \"Check links on pages\": also check the address in each image's src attribute, in addition to the links in a href attributes.",
+            "default": false
+        },
+        "maxLinksPerPage": {
+            "title": "Max links per page",
+            "type": "integer",
+            "description": "Only for \"Check links on pages\": the largest number of unique links checked for one page. Further links on that page are not checked, and the page's result says so.",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "dedupeAcrossPages": {
+            "title": "Check each link only once per run",
+            "type": "boolean",
+            "description": "Only for \"Check links on pages\": when the same link appears on several of your pages (menus, footers), check it for the first page only. Turn off to get a result for every page a link appears on.",
+            "default": true
+        },
+        "maxPageSizeMb": {
+            "title": "Max page size",
+            "type": "integer",
+            "description": "Only for \"Check links on pages\": the most HTML read from one page. Links beyond this point are not extracted, and the page's result says so.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 50,
+            "unit": "MB"
+        },
+        "maxConcurrency": {
+            "sectionCaption": "Speed and reliability",
+            "title": "Max concurrency",
+            "type": "integer",
+            "description": "How many URLs are checked at the same time.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "maxConcurrencyPerHost": {
+            "title": "Max concurrency per host",
+            "type": "integer",
+            "description": "How many requests are sent to the same website at the same time. A low number avoids overloading a site and being rate-limited (HTTP 429).",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "timeoutSecs": {
+            "title": "Timeout",
+            "type": "integer",
+            "description": "How long to wait for each response. A URL that does not answer in time is reported as failed with a timeout error.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 300,
+            "unit": "seconds"
+        },
+        "retries": {
+            "title": "Retries",
+            "type": "integer",
+            "description": "How many times a URL is tried again after a timeout, a connection error or a temporary status (429, 502, 503, 504).",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 5
+        },
+        "followRedirects": {
+            "sectionCaption": "Request options",
+            "title": "Follow redirects",
+            "type": "boolean",
+            "description": "Follow redirects to the final URL and report every step. When off, the redirect response itself is the result.",
+            "default": true
+        },
+        "maxRedirects": {
+            "title": "Max redirects",
+            "type": "integer",
+            "description": "The largest number of redirects followed for one URL. Longer chains and redirect loops are reported as broken.",
+            "default": 10,
+            "minimum": 0,
+            "maximum": 50
+        },
+        "headFirst": {
+            "title": "Try HEAD before GET",
+            "type": "boolean",
+            "description": "Send a lightweight HEAD request first and repeat it as GET only when HEAD is not conclusive: the answer is an error (405, 403, 501 and any other 4xx or 5xx except 429), or the server connects but does not answer the HEAD request. Many servers handle HEAD incorrectly. Turn off to use GET for every URL.",
+            "default": true
+        },
+        "userAgent": {
+            "title": "Custom User-Agent",
+            "type": "string",
+            "description": "User-Agent header to send. Leave empty to use the default, which identifies this checker.",
+            "editor": "textfield"
+        }
+    },
+    "required": ["urls"]
+}

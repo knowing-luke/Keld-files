@@ -1,0 +1,5 @@
+# Pinned to the versions the Actor was tested with (see NOTES.md).
+apify==4.4.0
+apify-client==3.6.1
+crawlee==1.11.9
+httpx2==2.13.1

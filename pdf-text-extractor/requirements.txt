@@ -1,0 +1,4 @@
+# Runtime dependencies, pinned to the versions the self-test was run with (Python 3.13).
+apify==4.4.0
+httpx2==2.13.1
+pypdfium2==5.14.0

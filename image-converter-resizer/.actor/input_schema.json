@@ -1,0 +1,150 @@
+{
+    "title": "Image Converter & Resizer input",
+    "description": "Give a list of image URLs, choose the output format and, if you want, a resize mode. Each image is downloaded, converted and saved to the run's key-value store; the dataset gets one row per URL.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "imageUrls": {
+            "title": "Image URLs",
+            "type": "array",
+            "description": "Direct http(s) links to the images to convert, one per line. Supported input formats: JPEG, PNG, WebP, GIF, BMP, TIFF and AVIF. Each URL produces one dataset item, whether it succeeds or fails.",
+            "editor": "stringList",
+            "placeholderValue": "https://example.com/photo.jpg",
+            "prefill": [
+                "https://docs.apify.com/img/docs-og.png"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "outputFormat": {
+            "title": "Output format",
+            "type": "string",
+            "description": "Format of the converted images. WebP and AVIF give the smallest files; JPEG has no transparency; PNG is lossless.",
+            "editor": "select",
+            "enum": ["webp", "jpeg", "png", "avif"],
+            "enumTitles": ["WebP", "JPEG", "PNG (lossless)", "AVIF"],
+            "default": "webp"
+        },
+        "quality": {
+            "title": "Quality",
+            "type": "integer",
+            "description": "Compression quality from 1 (smallest file) to 100 (best quality) for JPEG, WebP and AVIF. Ignored for PNG, which is always lossless.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 82
+        },
+        "resizeMode": {
+            "sectionCaption": "Resize",
+            "sectionDescription": "Sizes are in pixels and refer to the upright image (after the EXIF orientation is applied).",
+            "title": "Resize mode",
+            "type": "string",
+            "description": "none: keep the size. fit: scale to fit inside width x height, keeping the aspect ratio (give width, height or both). exact: stretch to exactly width x height. cover: scale and crop around the centre to fill exactly width x height.",
+            "editor": "select",
+            "enum": ["none", "fit", "exact", "cover"],
+            "enumTitles": ["None (keep size)", "Fit inside the box, keep aspect ratio", "Exact size (may distort)", "Cover (crop to fill)"],
+            "default": "none"
+        },
+        "width": {
+            "title": "Width",
+            "type": "integer",
+            "description": "Target width in pixels. Needed for \"exact\" and \"cover\"; optional for \"fit\" when a height is given. Ignored when the resize mode is \"none\".",
+            "minimum": 1,
+            "maximum": 30000,
+            "unit": "px",
+            "nullable": true,
+            "prefill": 1200
+        },
+        "height": {
+            "title": "Height",
+            "type": "integer",
+            "description": "Target height in pixels. Needed for \"exact\" and \"cover\"; optional for \"fit\" when a width is given. Ignored when the resize mode is \"none\".",
+            "minimum": 1,
+            "maximum": 30000,
+            "unit": "px",
+            "nullable": true,
+            "prefill": 1200
+        },
+        "neverUpscale": {
+            "title": "Never upscale",
+            "type": "boolean",
+            "description": "When on, images are never enlarged. fit: a smaller image keeps its size. exact: each side is capped at the source size. cover: the image is only cropped to the requested aspect ratio, so the output is smaller than requested.",
+            "default": true
+        },
+        "stripMetadata": {
+            "sectionCaption": "Metadata and colour",
+            "title": "Strip metadata",
+            "type": "boolean",
+            "description": "Remove EXIF, XMP and comments (camera model, GPS position and so on) from the output. The EXIF orientation is always applied to the pixels first, so images stay upright. When off, EXIF is kept for all formats and XMP for JPEG, WebP and AVIF.",
+            "default": true
+        },
+        "keepIccProfile": {
+            "title": "Keep ICC colour profile",
+            "type": "boolean",
+            "description": "Keep the embedded colour profile so colours look the same as in the source. CMYK images are converted to RGB for WebP, PNG and AVIF (JPEG output stays CMYK). When off, the profile is dropped without converting the colours, which can change how wide-gamut images look.",
+            "default": true
+        },
+        "backgroundColor": {
+            "title": "Background colour for JPEG",
+            "type": "string",
+            "description": "JPEG has no transparency. Transparent areas are filled with this colour. Use a hex value such as #FFFFFF or a CSS colour name such as white.",
+            "editor": "textfield",
+            "default": "#FFFFFF"
+        },
+        "maxInputSizeMb": {
+            "sectionCaption": "Limits and performance",
+            "title": "Maximum input file size",
+            "type": "integer",
+            "description": "Downloads larger than this are stopped and reported as an error.",
+            "minimum": 1,
+            "maximum": 500,
+            "unit": "MB",
+            "default": 25
+        },
+        "maxMegapixels": {
+            "title": "Maximum pixel count",
+            "type": "integer",
+            "description": "Images with more pixels than this (width x height, in millions) are refused after reading only the header, so a small file that would unpack to a huge bitmap cannot exhaust memory. Large limits need more run memory.",
+            "minimum": 1,
+            "maximum": 500,
+            "unit": "megapixels",
+            "default": 60
+        },
+        "timeoutSecs": {
+            "title": "Download timeout",
+            "type": "integer",
+            "description": "Maximum time for one download attempt of one image, from connecting to the last byte.",
+            "minimum": 1,
+            "maximum": 600,
+            "unit": "seconds",
+            "default": 30
+        },
+        "maxConcurrency": {
+            "title": "Maximum concurrency",
+            "type": "integer",
+            "description": "How many images are downloaded at the same time. Conversions run on at most 4 threads and are further limited by the run's memory.",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 8
+        },
+        "maxRetries": {
+            "title": "Retries",
+            "type": "integer",
+            "description": "How many times a download is retried after a timeout, a network error or an HTTP 408, 425, 429, 500, 502, 503 or 504 response. Waits get longer after each attempt.",
+            "minimum": 0,
+            "maximum": 5,
+            "default": 2
+        },
+        "outputKeyPattern": {
+            "sectionCaption": "Output naming",
+            "title": "Output file name pattern",
+            "type": "string",
+            "description": "Name (key) of each converted image in the key-value store. Placeholders: {index} position in the input list (0001, 0002, ...), {name} file name from the URL without extension, {ext} file extension of the output (webp, jpg, png, avif), {format} output format, {hash} 10 characters derived from the URL, {width} and {height} of the output. Characters that are not allowed in keys are replaced with \"-\"; duplicate names get a numeric suffix.",
+            "editor": "textfield",
+            "minLength": 1,
+            "maxLength": 150,
+            "default": "{index}-{name}.{ext}"
+        }
+    },
+    "required": ["imageUrls"]
+}

@@ -1,0 +1,10 @@
+.git
+storage
+selftest.py
+NOTES.md
+__pycache__/
+*.py[cod]
+.venv
+venv/
+.idea/
+.vscode

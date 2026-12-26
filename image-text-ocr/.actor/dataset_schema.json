@@ -1,0 +1,119 @@
+{
+    "actorSpecification": 1,
+    "title": "OCR results",
+    "description": "One item per input image URL.",
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "title": "Image URL",
+                "description": "The image URL exactly as given in the input.",
+                "example": "https://example.com/scan.png"
+            },
+            "status": {
+                "type": "string",
+                "title": "Status",
+                "description": "\"ok\" if the image was read (even when it contains no text), \"error\" if it could not be processed.",
+                "enum": ["ok", "error"],
+                "example": "ok"
+            },
+            "error": {
+                "type": ["string", "null"],
+                "title": "Error",
+                "description": "Why the image failed; null when status is \"ok\".",
+                "example": "HTTP 404 Not Found"
+            },
+            "text": {
+                "type": ["string", "null"],
+                "title": "Text",
+                "description": "The recognised text, lines separated by line breaks. Empty when the image has no text; null when status is \"error\".",
+                "example": "The quick brown fox jumps over the lazy dog"
+            },
+            "mean_confidence": {
+                "type": ["number", "null"],
+                "title": "Mean confidence",
+                "description": "Average Tesseract word confidence from 0 to 100. null when no words were found.",
+                "example": 95.87
+            },
+            "word_count": {
+                "type": ["integer", "null"],
+                "title": "Word count",
+                "description": "Number of words recognised. null when status is \"error\".",
+                "example": 9
+            },
+            "language": {
+                "type": "string",
+                "title": "Language",
+                "description": "The Tesseract language codes used, joined with \"+\".",
+                "example": "eng"
+            },
+            "width": {
+                "type": ["integer", "null"],
+                "title": "Width",
+                "description": "Image width in pixels (after applying the EXIF orientation, before any other preparation). null if the image could not be opened.",
+                "example": 1600
+            },
+            "height": {
+                "type": ["integer", "null"],
+                "title": "Height",
+                "description": "Image height in pixels (after applying the EXIF orientation, before any other preparation). null if the image could not be opened.",
+                "example": 900
+            },
+            "rotation": {
+                "type": ["integer", "null"],
+                "title": "Rotation",
+                "description": "Degrees the image was turned clockwise before reading (0, 90, 180 or 270). Always 0 unless auto-rotate is on. null when status is \"error\".",
+                "example": 0
+            },
+            "words": {
+                "type": ["array", "null"],
+                "title": "Words",
+                "description": "Only present when output detail is \"words\": every recognised word with its confidence (0-100) and its box in pixels of the original image. null when status is \"error\".",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "text": { "type": "string" },
+                        "confidence": { "type": "number" },
+                        "left": { "type": "integer" },
+                        "top": { "type": "integer" },
+                        "width": { "type": "integer" },
+                        "height": { "type": "integer" }
+                    },
+                    "required": ["text", "confidence", "left", "top", "width", "height"]
+                }
+            },
+            "processing_ms": {
+                "type": "integer",
+                "title": "Processing time (ms)",
+                "description": "Time spent on this image: download, decoding and OCR, in milliseconds.",
+                "example": 850
+            }
+        },
+        "required": ["url", "status", "error", "text", "mean_confidence", "word_count", "language", "width", "height", "processing_ms"]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "One row per image.",
+            "transformation": {
+                "fields": ["url", "status", "error", "text", "mean_confidence", "word_count", "language", "width", "height", "processing_ms"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Image", "format": "link" },
+                    "status": { "label": "Status", "format": "text" },
+                    "error": { "label": "Error", "format": "text" },
+                    "text": { "label": "Text", "format": "text" },
+                    "mean_confidence": { "label": "Confidence", "format": "number" },
+                    "word_count": { "label": "Words", "format": "number" },
+                    "language": { "label": "Language", "format": "text" },
+                    "width": { "label": "Width", "format": "number" },
+                    "height": { "label": "Height", "format": "number" },
+                    "processing_ms": { "label": "Time (ms)", "format": "number" }
+                }
+            }
+        }
+    }
+}

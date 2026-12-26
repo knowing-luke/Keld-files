@@ -1,0 +1,10 @@
+.git
+.venv
+venv
+storage
+__pycache__/
+*.py[cod]
+.pytest_cache
+selftest.py
+requirements-dev.txt
+NOTES.md

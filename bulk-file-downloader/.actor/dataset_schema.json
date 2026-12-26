@@ -1,0 +1,115 @@
+{
+    "actorSpecification": 1,
+    "title": "Downloaded files",
+    "description": "One item per input URL, whether the download succeeded or failed.",
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "title": "URL",
+                "description": "The URL exactly as given in the input.",
+                "example": "https://example.com/files/report.pdf"
+            },
+            "final_url": {
+                "type": ["string", "null"],
+                "title": "Final URL",
+                "description": "The URL the file was actually served from, after following redirects. Null if no response was received.",
+                "example": "https://cdn.example.com/files/report.pdf"
+            },
+            "status": {
+                "type": "string",
+                "title": "Status",
+                "description": "\"ok\" if the file was downloaded and stored, \"error\" otherwise.",
+                "enum": ["ok", "error"],
+                "example": "ok"
+            },
+            "http_status": {
+                "type": ["integer", "null"],
+                "title": "HTTP status",
+                "description": "HTTP status code of the last response, or null if the server never answered.",
+                "example": 200
+            },
+            "content_type": {
+                "type": ["string", "null"],
+                "title": "Content type",
+                "description": "MIME type the file is stored with: the server's Content-Type header, or a guess from the file name when the header is missing.",
+                "example": "application/pdf"
+            },
+            "size_bytes": {
+                "type": ["integer", "null"],
+                "title": "Size (bytes)",
+                "description": "Size of the stored file in bytes.",
+                "example": 13264
+            },
+            "sha256": {
+                "type": ["string", "null"],
+                "title": "SHA-256",
+                "description": "SHA-256 checksum of the stored file, as lowercase hex.",
+                "example": "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4"
+            },
+            "key": {
+                "type": ["string", "null"],
+                "title": "Storage key",
+                "description": "Key of the file in the run's default key-value store. Also its name inside the ZIP.",
+                "example": "report.pdf"
+            },
+            "record_url": {
+                "type": ["string", "null"],
+                "title": "File link",
+                "description": "Direct link to the stored file in the key-value store.",
+                "example": "https://api.apify.com/v2/key-value-stores/abc123/records/report.pdf"
+            },
+            "filename": {
+                "type": ["string", "null"],
+                "title": "File name",
+                "description": "File name detected from the Content-Disposition header, or from the URL path.",
+                "example": "report.pdf"
+            },
+            "error": {
+                "type": ["string", "null"],
+                "title": "Error",
+                "description": "Why the download failed. Null for successful downloads.",
+                "example": "HTTP 404 Not Found"
+            }
+        },
+        "required": ["url", "status"]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "Every input URL with its result.",
+            "transformation": {
+                "fields": [
+                    "status",
+                    "filename",
+                    "size_bytes",
+                    "record_url",
+                    "url",
+                    "error",
+                    "http_status",
+                    "content_type",
+                    "sha256",
+                    "key",
+                    "final_url"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "status": { "label": "Status", "format": "text" },
+                    "filename": { "label": "File name", "format": "text" },
+                    "size_bytes": { "label": "Size (bytes)", "format": "number" },
+                    "record_url": { "label": "File", "format": "link" },
+                    "url": { "label": "Source URL", "format": "link" },
+                    "error": { "label": "Error", "format": "text" },
+                    "http_status": { "label": "HTTP status", "format": "number" },
+                    "content_type": { "label": "Content type", "format": "text" },
+                    "sha256": { "label": "SHA-256", "format": "text" },
+                    "key": { "label": "Storage key", "format": "text" },
+                    "final_url": { "label": "Final URL", "format": "link" }
+                }
+            }
+        }
+    }
+}

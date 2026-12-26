@@ -1,0 +1,25 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of Bulk File Downloader",
+    "description": "Where the results of a run are stored.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results (one item per URL)",
+            "description": "Dataset with one item per input URL: status, file name, size, SHA-256 and a link to the stored file.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "files": {
+            "type": "string",
+            "title": "Downloaded files",
+            "description": "The downloaded files in the run's default key-value store.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "The OUTPUT record: counts of downloaded and failed files and, if requested, the key and link of the ZIP.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        }
+    }
+}

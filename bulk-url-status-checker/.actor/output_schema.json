@@ -1,0 +1,13 @@
+{
+    "$schema": "https://apify.com/schemas/v1/output.ide.json",
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of Bulk URL Status & Broken Link Checker",
+    "description": "One dataset item per checked URL.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results (one item per checked URL)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

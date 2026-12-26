@@ -1,0 +1,348 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "title": "PDF Text Extractor results",
+    "description": "One item per input PDF URL, success or failure.",
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "title": "URL",
+                "description": "The input URL this item belongs to.",
+                "example": "https://example.com/report.pdf"
+            },
+            "status": {
+                "type": "string",
+                "title": "Status",
+                "description": "\"ok\" when text extraction ran (also for scanned PDFs, which give empty text), \"error\" when the PDF could not be downloaded or read.",
+                "enum": [
+                    "ok",
+                    "error"
+                ],
+                "example": "ok"
+            },
+            "error": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Error",
+                "description": "Why the item failed, or null for ok items.",
+                "example": "HTTP 404 Not Found"
+            },
+            "page_count": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "title": "Pages in PDF",
+                "description": "Total number of pages in the PDF.",
+                "example": 12
+            },
+            "pages_extracted": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "title": "Pages extracted",
+                "description": "Number of pages whose text was extracted (after pageRange and maxPages).",
+                "example": 12
+            },
+            "char_count": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "title": "Characters",
+                "description": "Number of characters in the extracted text or Markdown.",
+                "example": 28412
+            },
+            "is_probably_scanned": {
+                "type": [
+                    "boolean",
+                    "null"
+                ],
+                "title": "Probably scanned",
+                "description": "True when at least 80% of the extracted pages have no text layer, which usually means a scanned or image-only PDF. No OCR is done, so such items have status \"ok\" but empty or nearly empty text.",
+                "example": false
+            },
+            "pages_without_text": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "title": "Pages without text",
+                "description": "Number of extracted pages without a text layer: pages with fewer than 20 non-space characters that show a picture, or have no text at all and consist of vector shapes. Blank pages and pages that are merely short are not counted.",
+                "example": 0
+            },
+            "truncated": {
+                "type": [
+                    "boolean",
+                    "null"
+                ],
+                "title": "Truncated",
+                "description": "True when not all selected pages were extracted because of maxPages or the time limit.",
+                "example": false
+            },
+            "size_bytes": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "title": "File size (bytes)",
+                "description": "Size of the downloaded PDF in bytes; null when the download failed.",
+                "example": 483920
+            },
+            "metadata": {
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "title": "Document metadata",
+                "description": "Metadata stored in the PDF. Only fields present in the file are included. Null when includeMetadata is false or the item failed.",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "description": "Document title."
+                    },
+                    "author": {
+                        "type": "string",
+                        "description": "Document author."
+                    },
+                    "subject": {
+                        "type": "string",
+                        "description": "Document subject."
+                    },
+                    "keywords": {
+                        "type": "string",
+                        "description": "Keywords."
+                    },
+                    "creator": {
+                        "type": "string",
+                        "description": "Application that created the original document."
+                    },
+                    "producer": {
+                        "type": "string",
+                        "description": "Application that produced the PDF."
+                    },
+                    "creation_date": {
+                        "type": "string",
+                        "description": "Creation date in ISO 8601 (the raw PDF value if it cannot be parsed).",
+                        "example": "2024-04-10T21:11:43+00:00"
+                    },
+                    "modification_date": {
+                        "type": "string",
+                        "description": "Last modification date in ISO 8601 (the raw PDF value if it cannot be parsed)."
+                    }
+                },
+                "example": {
+                    "title": "Annual report 2024",
+                    "author": "Example Ltd",
+                    "creation_date": "2025-02-03T09:15:00+01:00"
+                }
+            },
+            "note": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Note",
+                "description": "Human-readable remarks: scanned PDF, truncation, unreadable pages, or text moved to the key-value store. Null when there is nothing to report.",
+                "example": null
+            },
+            "output_format": {
+                "type": "string",
+                "title": "Output format",
+                "description": "\"text\" or \"markdown\"; tells which of the two content fields this item uses.",
+                "enum": [
+                    "text",
+                    "markdown"
+                ],
+                "example": "text"
+            },
+            "text": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Text",
+                "description": "Extracted plain text of all extracted pages, pages separated by a blank line. Present when outputFormat is \"text\". Null for failed items and when the text was moved to the key-value store.",
+                "example": "Annual report 2024\nExample Ltd ..."
+            },
+            "markdown": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Markdown",
+                "description": "Extracted text as Markdown. Present instead of \"text\" when outputFormat is \"markdown\".",
+                "example": "# Annual report 2024\n\nExample Ltd ..."
+            },
+            "pages": {
+                "type": [
+                    "array",
+                    "null"
+                ],
+                "title": "Pages",
+                "description": "Present when perPage is true: one entry per extracted page with its 1-based page number and its text (key \"text\" or \"markdown\", matching outputFormat).",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "page": {
+                            "type": "integer",
+                            "description": "1-based page number in the PDF."
+                        },
+                        "text": {
+                            "type": "string",
+                            "description": "Plain text of the page."
+                        },
+                        "markdown": {
+                            "type": "string",
+                            "description": "Markdown of the page."
+                        }
+                    },
+                    "required": [
+                        "page"
+                    ]
+                }
+            },
+            "text_key": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Text record key",
+                "description": "Key of the default key-value store record that holds the text when it is too large (over about 5 MB) for a dataset item; otherwise null.",
+                "example": null
+            },
+            "text_url": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Text record URL",
+                "description": "URL of that key-value store record; otherwise null.",
+                "example": null
+            },
+            "pages_key": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Pages record key",
+                "description": "With perPage: key of the key-value store record (JSON) that holds the pages list when it is too large for a dataset item; otherwise null."
+            },
+            "pages_url": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Pages record URL",
+                "description": "URL of that key-value store record; otherwise null."
+            }
+        },
+        "required": [
+            "url",
+            "status"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "Status and key numbers for each PDF.",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "status",
+                    "page_count",
+                    "pages_extracted",
+                    "char_count",
+                    "is_probably_scanned",
+                    "size_bytes",
+                    "error",
+                    "note"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": {
+                        "label": "PDF URL",
+                        "format": "link"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "page_count": {
+                        "label": "Pages",
+                        "format": "number"
+                    },
+                    "pages_extracted": {
+                        "label": "Pages extracted",
+                        "format": "number"
+                    },
+                    "char_count": {
+                        "label": "Characters",
+                        "format": "number"
+                    },
+                    "is_probably_scanned": {
+                        "label": "Probably scanned",
+                        "format": "boolean"
+                    },
+                    "size_bytes": {
+                        "label": "Size (bytes)",
+                        "format": "number"
+                    },
+                    "error": {
+                        "label": "Error",
+                        "format": "text"
+                    },
+                    "note": {
+                        "label": "Note",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "content": {
+            "title": "Extracted text",
+            "description": "The extracted text or Markdown of each PDF.",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "status",
+                    "text",
+                    "markdown",
+                    "text_url"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": {
+                        "label": "PDF URL",
+                        "format": "link"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "text": {
+                        "label": "Text",
+                        "format": "text"
+                    },
+                    "markdown": {
+                        "label": "Markdown",
+                        "format": "text"
+                    },
+                    "text_url": {
+                        "label": "Large text file",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}

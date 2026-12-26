@@ -1,0 +1,70 @@
+{
+    "title": "Bulk File Downloader input",
+    "description": "Paste the URLs of the files you want to download. Each file is saved to the run's key-value store and listed in the dataset with its size, checksum and a direct link.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "File URLs",
+            "type": "array",
+            "description": "The files to download, one URL per file. Only http:// and https:// URLs are accepted. You can paste a list, upload a text file with one URL per line, or link to such a text file. Over the API, pass objects like {\"url\": \"https://example.com/file.pdf\"}.",
+            "editor": "requestListSources",
+            "prefill": [
+                { "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+                { "url": "https://www.rfc-editor.org/rfc/rfc9110.txt" }
+            ]
+        },
+        "createZip": {
+            "title": "Also build one ZIP of all files",
+            "type": "boolean",
+            "description": "If enabled, the run also stores a single ZIP archive (key ALL_FILES.zip) with every successfully downloaded file. Its key and link are written to the OUTPUT record. The ZIP is built on disk, so large bundles need more memory (disk space is twice the run's memory).",
+            "default": false
+        },
+        "fileNamePattern": {
+            "title": "Output file name pattern",
+            "type": "string",
+            "description": "How stored files are named (the key in the key-value store and the name inside the ZIP). Placeholders: {filename} = detected file name, {name} = file name without extension, {ext} = extension with the dot, {index} = position in the input (0001, 0002, ...), {host} = host name of the final URL, {hash} = first 12 characters of the SHA-256. Characters that are not allowed in keys are replaced with an underscore, and a number is appended if two files would get the same name.",
+            "editor": "textfield",
+            "default": "{filename}",
+            "prefill": "{filename}",
+            "maxLength": 200
+        },
+        "maxConcurrency": {
+            "sectionCaption": "Download settings",
+            "sectionDescription": "Limits that keep the run fast, predictable and cheap. The defaults suit most file lists.",
+            "title": "Max concurrency",
+            "type": "integer",
+            "description": "How many files are downloaded at the same time. Lower it if the files are large or all come from one server.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "timeoutSecs": {
+            "title": "Timeout per file",
+            "type": "integer",
+            "description": "Maximum time for one download attempt of one file, from connecting to the last byte. Slower downloads are stopped, retried, and reported as failed if they keep timing out.",
+            "default": 60,
+            "minimum": 1,
+            "maximum": 3600,
+            "unit": "seconds"
+        },
+        "maxFileSizeMb": {
+            "title": "Max file size",
+            "type": "integer",
+            "description": "Files larger than this are rejected and reported as failed. The download is stopped as soon as the size is known to be over the limit, so the rest of the file is not transferred.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 2000,
+            "unit": "MB"
+        },
+        "maxRetries": {
+            "title": "Retries",
+            "type": "integer",
+            "description": "How many times a failed download is tried again after a temporary error (timeout, network error, HTTP 408, 425, 429, 500, 502, 503 or 504). Waits get longer between attempts. Errors such as HTTP 404 are not retried.",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 10
+        }
+    },
+    "required": ["urls"]
+}

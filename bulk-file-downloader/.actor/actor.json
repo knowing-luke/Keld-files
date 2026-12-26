@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "bulk-file-downloader",
+    "title": "Bulk File Downloader",
+    "description": "Download a list of file URLs into Apify storage. Each file is saved to the key-value store with its size, SHA-256 checksum and a direct link, and you can get everything as one ZIP.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 4096,
+    "defaultMemoryMbytes": 512,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "image-converter-resizer",
+    "title": "Image Converter & Resizer",
+    "description": "Convert images from a list of URLs to WebP, JPEG, PNG or AVIF and optionally resize them (fit, exact, cover). Applies EXIF orientation, strips metadata, keeps colour profiles and stores each result in the key-value store with a download link.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

@@ -1,0 +1,160 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "title": "URL check results",
+    "description": "One item per checked URL.",
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "title": "URL",
+                "description": "The URL that was checked."
+            },
+            "source_page": {
+                "type": ["string", "null"],
+                "title": "Source page",
+                "description": "In \"Check links on pages\" mode: the input page on which this link was found. Null otherwise."
+            },
+            "item_type": {
+                "type": "string",
+                "title": "Item type",
+                "description": "\"url\" for an input URL in list mode, \"page\" for an input page in page mode, \"link\" for a link found on a page.",
+                "enum": ["url", "page", "link"]
+            },
+            "element": {
+                "type": ["string", "null"],
+                "title": "Element",
+                "description": "For links found on a page: \"a\" (link href) or \"img\" (image src). Null otherwise."
+            },
+            "status": {
+                "type": "string",
+                "title": "Check status",
+                "description": "\"ok\" when an HTTP status was obtained (this includes 404 and 500 answers), \"error\" when no HTTP answer was received (DNS failure, timeout, refused connection, invalid URL). Only \"ok\" items are charged.",
+                "enum": ["ok", "error"]
+            },
+            "http_status": {
+                "type": ["integer", "null"],
+                "title": "HTTP status",
+                "description": "Status code of the final response, or null when no response was received."
+            },
+            "ok": {
+                "type": "boolean",
+                "title": "OK",
+                "description": "True when the final status is 2xx."
+            },
+            "is_broken": {
+                "type": "boolean",
+                "title": "Broken",
+                "description": "True for a 4xx or 5xx status, a network failure, or more redirects than allowed."
+            },
+            "redirected": {
+                "type": "boolean",
+                "title": "Redirected",
+                "description": "True when the URL answered with at least one redirect."
+            },
+            "redirect_chain": {
+                "type": "array",
+                "title": "Redirect chain",
+                "description": "Every redirect response received, in order: the URL requested, its status and the address it redirected to.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "url": { "type": "string" },
+                        "status": { "type": "integer" },
+                        "location": { "type": "string" }
+                    }
+                }
+            },
+            "final_url": {
+                "type": ["string", "null"],
+                "title": "Final URL",
+                "description": "The last URL requested, after following redirects."
+            },
+            "response_time_ms": {
+                "type": ["integer", "null"],
+                "title": "Response time (ms)",
+                "description": "Time until the response headers arrived, summed over all redirect steps of the last attempt. For a timeout this is about the timeout itself."
+            },
+            "content_type": {
+                "type": ["string", "null"],
+                "title": "Content type",
+                "description": "Content-Type header of the final response, when sent."
+            },
+            "content_length": {
+                "type": ["integer", "null"],
+                "title": "Content length",
+                "description": "Content-Length header of the final response in bytes, when sent."
+            },
+            "method": {
+                "type": ["string", "null"],
+                "title": "Method",
+                "description": "HTTP method that produced the result: HEAD or GET."
+            },
+            "attempts": {
+                "type": "integer",
+                "title": "Attempts",
+                "description": "How many times the URL was tried (1 plus retries used)."
+            },
+            "links_found": {
+                "type": ["integer", "null"],
+                "title": "Links found",
+                "description": "Page items only: number of unique http(s) links found on the page."
+            },
+            "links_checked": {
+                "type": ["integer", "null"],
+                "title": "Links checked",
+                "description": "Page items only: number of those links that were queued for checking."
+            },
+            "note": {
+                "type": ["string", "null"],
+                "title": "Note",
+                "description": "Page items only: remarks such as skipped links, a truncated page or a non-HTML page."
+            },
+            "error": {
+                "type": ["string", "null"],
+                "title": "Error",
+                "description": "Why the check failed (for example \"timeout: ...\", \"dns_error: ...\", \"connection_refused: ...\"), or why a redirect chain was cut short (\"too_many_redirects: ...\"). Null otherwise."
+            },
+            "checked_at": {
+                "type": "string",
+                "title": "Checked at",
+                "description": "UTC time of the check, ISO 8601."
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "http_status",
+                    "is_broken",
+                    "redirected",
+                    "final_url",
+                    "response_time_ms",
+                    "content_type",
+                    "source_page",
+                    "status",
+                    "error"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "URL", "format": "link" },
+                    "http_status": { "label": "HTTP status", "format": "number" },
+                    "is_broken": { "label": "Broken", "format": "boolean" },
+                    "redirected": { "label": "Redirected", "format": "boolean" },
+                    "final_url": { "label": "Final URL", "format": "link" },
+                    "response_time_ms": { "label": "Time (ms)", "format": "number" },
+                    "content_type": { "label": "Content type", "format": "text" },
+                    "source_page": { "label": "Found on", "format": "link" },
+                    "status": { "label": "Check", "format": "text" },
+                    "error": { "label": "Error", "format": "text" }
+                }
+            }
+        }
+    }
+}
