@@ -2,6 +2,8 @@
 
 Give it a list of file URLs. It downloads each file, saves it to the run's key-value store, and writes one row per URL to the dataset with the file name, size, SHA-256 checksum and a direct link to the stored file. Optionally it also builds one ZIP with all the files.
 
+**Common uses:** bulk download files from a list of URLs, save a list of links as real files, download many PDFs, images, CSVs or archives in one run, and turn a list of file links into a single ZIP.
+
 It does one thing: fetch the URLs you supply. It does not crawl pages, follow links, log in, or use proxies.
 
 ## What it does
@@ -169,3 +171,12 @@ Finished URLs are remembered. A restarted run continues with the remaining URLs 
 
 **Is there a file type restriction?**
 No. Any content type is stored as it is.
+
+## Related tools
+
+Like Bulk File Downloader? These tools from the same publisher work the same way: you supply the URLs and pay per successful result, and items that could not be processed are not charged.
+
+- [Broken Link & URL Status Checker](https://apify.com/keldandco/broken-link-url-status-checker) checks the HTTP status of a list of URLs, or finds the broken links on pages you supply.
+- [PDF Text Extractor](https://apify.com/keldandco/pdf-text-extractor) returns the text of PDFs as plain text or Markdown, per document or per page.
+- [Image Text Extractor (OCR)](https://apify.com/keldandco/image-text-ocr) reads the text in images and screenshots in six languages.
+- [Image Converter & Resizer](https://apify.com/keldandco/image-converter-resizer) converts images to WebP, AVIF, JPEG or PNG and resizes them.

@@ -2,6 +2,8 @@
 
 Check the HTTP status of many URLs in one run, or find the broken links on pages you supply.
 
+**Common uses:** a bulk HTTP status code checker for a list of URLs, a broken link checker or dead link finder for the pages you list, a 404 checker after a site migration, and a redirect checker that shows every hop and the final URL.
+
 For every URL you get the status code, whether it is broken, the full redirect chain, the final URL, the response time, the content type and the content length.
 
 ## What it does
@@ -160,3 +162,12 @@ It gets its own item with `status: "error"` and `error: "invalid_url: ..."`. The
 
 **How do I get only the broken ones?**
 Filter the dataset on `is_broken` being true, or export it and filter in a spreadsheet.
+
+## Related tools
+
+Like Broken Link & URL Status Checker? These tools from the same publisher work the same way: you supply the URLs and pay per successful result, and items that could not be processed are not charged.
+
+- [Bulk File Downloader](https://apify.com/keldandco/bulk-file-downloader) downloads a list of file URLs into storage, with checksums and an optional ZIP.
+- [PDF Text Extractor](https://apify.com/keldandco/pdf-text-extractor) returns the text of PDFs as plain text or Markdown, per document or per page.
+- [Image Text Extractor (OCR)](https://apify.com/keldandco/image-text-ocr) reads the text in images and screenshots in six languages.
+- [Image Converter & Resizer](https://apify.com/keldandco/image-converter-resizer) converts images to WebP, AVIF, JPEG or PNG and resizes them.

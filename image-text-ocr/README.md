@@ -2,6 +2,8 @@
 
 Give this Actor a list of image URLs and it returns the text found in each image, with a confidence score and, if you want, the position of every word. It reads PNG, JPEG, WebP, TIFF, BMP and GIF files using the open-source [Tesseract](https://github.com/tesseract-ocr/tesseract) OCR engine.
 
+**Common uses:** image to text conversion, OCR for screenshots, photos of documents, receipts and scanned pages, and bulk text extraction from image URLs in English, Spanish, French, German, Italian or Portuguese.
+
 It only fetches the URLs you give it. It does not crawl, follow links on pages, log in anywhere or use proxies.
 
 ## Who it is for
@@ -154,3 +156,12 @@ You get an item with `status: "error"` and a message such as "Not a supported im
 
 **Does the order of the results match my input?**
 Not necessarily. Images are processed in parallel and saved as they finish. Use the `url` field to match results to your input.
+
+## Related tools
+
+Like Image Text Extractor (OCR)? These tools from the same publisher work the same way: you supply the URLs and pay per successful result, and items that could not be processed are not charged.
+
+- [Broken Link & URL Status Checker](https://apify.com/keldandco/broken-link-url-status-checker) checks the HTTP status of a list of URLs, or finds the broken links on pages you supply.
+- [Bulk File Downloader](https://apify.com/keldandco/bulk-file-downloader) downloads a list of file URLs into storage, with checksums and an optional ZIP.
+- [PDF Text Extractor](https://apify.com/keldandco/pdf-text-extractor) returns the text of PDFs as plain text or Markdown, per document or per page.
+- [Image Converter & Resizer](https://apify.com/keldandco/image-converter-resizer) converts images to WebP, AVIF, JPEG or PNG and resizes them.

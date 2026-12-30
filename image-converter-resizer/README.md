@@ -2,6 +2,8 @@
 
 Convert a list of image URLs to **WebP, JPEG, PNG or AVIF** and optionally resize them. Each converted image is saved to the run's key-value store, and the dataset gets one row per URL with the download link, sizes before and after, and the percentage saved.
 
+**Common uses:** convert PNG or JPEG to WebP or AVIF in bulk, resize a batch of images to fixed dimensions, shrink image file sizes for a website with the quality setting, and strip EXIF metadata before publishing.
+
 The Actor fetches only the URLs you give it. It does not crawl pages, does not use proxies and does not log in anywhere.
 
 ## What it does
@@ -185,3 +187,12 @@ In parallel, up to `maxConcurrency` downloads at a time. Results are written as 
 
 **How do I download all converted images at once?**
 Open the run's key-value store in Apify Console, or use the Apify API to list the keys of the store and download the records. Each dataset item has the direct link in `output_url`.
+
+## Related tools
+
+Like Image Converter & Resizer? These tools from the same publisher work the same way: you supply the URLs and pay per successful result, and items that could not be processed are not charged.
+
+- [Broken Link & URL Status Checker](https://apify.com/keldandco/broken-link-url-status-checker) checks the HTTP status of a list of URLs, or finds the broken links on pages you supply.
+- [Bulk File Downloader](https://apify.com/keldandco/bulk-file-downloader) downloads a list of file URLs into storage, with checksums and an optional ZIP.
+- [PDF Text Extractor](https://apify.com/keldandco/pdf-text-extractor) returns the text of PDFs as plain text or Markdown, per document or per page.
+- [Image Text Extractor (OCR)](https://apify.com/keldandco/image-text-ocr) reads the text in images and screenshots in six languages.

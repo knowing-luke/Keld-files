@@ -2,6 +2,8 @@
 
 Give this Actor a list of PDF URLs and it returns the text of each PDF as plain text or Markdown, for the whole document or page by page. Each result also has the page count, the document metadata (title, author, creation date) and a flag that tells you when a PDF is probably a scan with no text in it.
 
+**Common uses:** convert PDF to text or PDF to Markdown from a URL, extract text from many PDFs at once, pull the text of selected pages with a page range, and prepare documents for search indexes, RAG pipelines and LLM prompts.
+
 It reads the text that is already stored in the PDF. It does **not** do OCR, so scanned or image-only PDFs come back with empty text and `is_probably_scanned: true`.
 
 ## What it does
@@ -198,3 +200,12 @@ Yes. It is a regular Apify Actor: run it through the Apify API, the client libra
 
 **Which library does the extraction?**
 [PDFium](https://pdfium.googlesource.com/pdfium/), the PDF engine of the Chromium project, through the `pypdfium2` Python package.
+
+## Related tools
+
+Like PDF Text Extractor? These tools from the same publisher work the same way: you supply the URLs and pay per successful result, and items that could not be processed are not charged.
+
+- [Broken Link & URL Status Checker](https://apify.com/keldandco/broken-link-url-status-checker) checks the HTTP status of a list of URLs, or finds the broken links on pages you supply.
+- [Bulk File Downloader](https://apify.com/keldandco/bulk-file-downloader) downloads a list of file URLs into storage, with checksums and an optional ZIP.
+- [Image Text Extractor (OCR)](https://apify.com/keldandco/image-text-ocr) reads the text in images and screenshots in six languages.
+- [Image Converter & Resizer](https://apify.com/keldandco/image-converter-resizer) converts images to WebP, AVIF, JPEG or PNG and resizes them.
